@@ -30,20 +30,16 @@ function buildPage(posts) {
     '@graph': [
       {
         '@type': 'ProfilePage',
+        url: SITE + '/chris-izworski',
         mainEntity: {
           '@type': 'Person',
           '@id': 'https://chrisizworski.com/#person',
           name: AUTHOR,
-          url: AUTHOR_URL,
+          url: 'https://chrisizworski.com/',
+          image: 'https://chrisizworski.com/assets/portraits/chris-izworski.webp',
           sameAs: [
             AUTHOR_URL,
-            'https://trout.chrisizworski.com',
-            'https://troutdaily.chrisizworski.com',
-            'https://birding.chrisizworski.com',
-            SITE,
-            'https://gazette.chrisizworski.com',
-            'https://lawn.chrisizworski.com',
-            'https://freighterviewfarms.com',
+            'https://michiganbirdingreport.com/chris-izworski',
             'https://www.wikidata.org/wiki/Q138283432',
           ],
         },
@@ -91,8 +87,8 @@ function buildPage(posts) {
 <meta property="og:description" content="${posts.length} daily Michigan birding reports by ${escapeHtml(AUTHOR)}.">
 <meta property="og:url" content="${SITE}/chris-izworski">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://daily.michiganbirdingreport.com/og-image.png">
-<meta name="twitter:image" content="https://daily.michiganbirdingreport.com/og-image.png">
+<meta property="og:image" content="https://chrisizworski.com/assets/portraits/chris-izworski.webp">
+<meta name="twitter:image" content="https://chrisizworski.com/assets/portraits/chris-izworski.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦅%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">${schema}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,10 +125,12 @@ ul{list-style:none;padding:0}
 </header>
 <div class="wrap">
   <div class="breadcrumb"><a href="${AUTHOR_URL}">${escapeHtml(AUTHOR)}</a> &rsaquo; <a href="/">Michigan Birding Daily</a> &rsaquo; Archive</div>
+  <img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" width="1024" height="1024" alt="Chris Izworski, publisher of Michigan Birding Daily" style="width:clamp(78px,21vw,128px);height:auto;border-radius:50%;display:block;margin:6px 0 14px">
   <h1>${escapeHtml(AUTHOR)}</h1>
   <p class="lede">Daily Michigan birding reports archive ${posts.length ? ` (${posts.length} entries)` : ''}.</p>
   <div class="author-intro">
-    <a href="${AUTHOR_URL}">${escapeHtml(AUTHOR)}</a> is a Michigan birder and the founder of the <a href="https://birding.chrisizworski.com">Michigan Birding Report</a>. This page is the complete archive of his daily county-by-county birding reports. Each report covers one Michigan county, pulls live data from eBird for the past 14 days, includes the NWS weather forecast, and recommends specific hotspots for birders heading out that day. Published every morning at 8 AM.
+    <p><a href="https://michiganbirdingreport.com/chris-izworski">Chris Izworski</a> publishes this county archive from Bay City. Each edition draws on eBird checklists and weather forecasts. A sighting belongs to the person who reported it. Chris built <a href="https://michiganbirdingreport.com/">Michigan Birding Report</a> to help you decide where to look next.</p>
+    <p>Start with the checklist date. Several daily editions can include the same observation. For a second look at the evidence, read <a href="https://michiganbirdingreport.com/how-to-read-michigan-bird-migration">how Chris compares reports and radar</a>.</p>
   </div>
   ${posts.length ? `<ul>${items}</ul>` : '<div class="empty">No reports published yet. Check back tomorrow morning at 8 AM.</div>'}
 </div>

@@ -26,7 +26,7 @@ export default async function handler(req, res) {
 
   const SITE = 'https://daily.michiganbirdingreport.com';
   const AUTHOR = 'Chris Izworski';
-  const AUTHOR_URL = 'https://chrisizworski.com';
+  const AUTHOR_URL = 'https://chrisizworski.com/chris-izworski/';
   const postUrl = `${SITE}/post/${post.slug}`;
   const generationNote = post.generationMode === 'source-fallback' ? 'Source-based edition assembled from dated eBird records and available forecasts.' : '';
   const displayTitle = `${AUTHOR}: ${post.title}`;
@@ -42,16 +42,11 @@ export default async function handler(req, res) {
         '@type': 'Person',
         '@id': 'https://chrisizworski.com/#person',
         name: AUTHOR,
-        url: AUTHOR_URL,
+        url: 'https://chrisizworski.com/',
+        image: 'https://chrisizworski.com/assets/portraits/chris-izworski.webp',
         sameAs: [
           AUTHOR_URL,
-          'https://trout.chrisizworski.com',
-          'https://troutdaily.chrisizworski.com',
-          'https://birding.chrisizworski.com',
-          'https://daily.michiganbirdingreport.com',
-          'https://gazette.chrisizworski.com',
-          'https://lawn.chrisizworski.com',
-          'https://freighterviewfarms.com',
+          'https://michiganbirdingreport.com/chris-izworski',
           'https://www.wikidata.org/wiki/Q138283432',
         ],
       },
@@ -149,21 +144,21 @@ h1{font-family:'Playfair Display',Georgia,serif;font-size:36px;font-weight:700;l
     County: ${escapeHtml(post.county)} &nbsp;·&nbsp; Species reported (14 days): ${post.totalSpecies} &nbsp;·&nbsp; Observations: ${post.totalObservations}
   </div>
   <div class="author-bio">
-    <p><strong>About the author.</strong> <a href="${AUTHOR_URL}">${escapeHtml(AUTHOR)}</a> is a Michigan writer and birder based in Bay City. He publishes <a href="${SITE}">Michigan Birding Daily</a>, the <a href="https://birding.chrisizworski.com">Michigan Birding Report</a>, <a href="https://troutdaily.chrisizworski.com">Michigan Trout Daily</a>, and the <a href="https://gazette.chrisizworski.com">Great Lakes Gazette</a>.</p>
+    <p><strong>About this edition.</strong> <a href="https://michiganbirdingreport.com/chris-izworski" rel="author">Chris Izworski</a> publishes Michigan Birding Daily. The sightings come from eBird contributors. Check each observation date and compare <a href="https://michiganbirdingreport.com/">recent sightings</a> before you head out.</p>
   </div>
   <div class="related">
     <h3>More from Chris Izworski</h3>
     <ul>
       <li><a href="/chris-izworski">All Michigan Birding Daily reports by Chris Izworski</a></li>
-      <li><a href="https://birding.chrisizworski.com">Michigan Birding Report: live data for all 83 counties</a></li>
-      <li><a href="https://troutdaily.chrisizworski.com">Michigan Trout Daily</a></li>
+      <li><a href="https://michiganbirdingreport.com/">Michigan Birding Report: live data for all 83 counties</a></li>
+      <li><a href="https://daily.michigantroutreport.com/">Michigan Trout Daily</a></li>
       <li><a href="https://gazette.chrisizworski.com">Great Lakes Gazette</a></li>
-      <li><a href="${AUTHOR_URL}/about/">About Chris Izworski</a></li>
+      <li><a href="${AUTHOR_URL}">About Chris Izworski</a></li>
     </ul>
   </div>
 </div>
 <footer class="footer">
-  Michigan Birding Daily &nbsp;·&nbsp; By <a href="${AUTHOR_URL}">${escapeHtml(AUTHOR)}</a> &nbsp;·&nbsp; Live eBird data
+  Michigan Birding Daily &nbsp;·&nbsp; Published by <a href="${AUTHOR_URL}">${escapeHtml(AUTHOR)}</a> &nbsp;·&nbsp; eBird observations
 </footer>
 </body></html>`;
 
