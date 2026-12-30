@@ -81,6 +81,7 @@ function buildPage(posts) {
 <meta name="author" content="${escapeHtml(AUTHOR)}">
 <meta name="keywords" content="Chris Izworski, Michigan birding, eBird Michigan, Michigan birds, county birding reports, Bay City birder">
 <link rel="canonical" href="${SITE}/chris-izworski">
+<link rel="alternate" type="application/rss+xml" title="Michigan Birding Daily" href="https://daily.michiganbirdingreport.com/feed.xml">
 <link rel="author" href="${AUTHOR_URL}">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="${escapeHtml(AUTHOR)} · Michigan Birding Daily Archive">
@@ -127,6 +128,7 @@ ul{list-style:none;padding:0}
   <div class="breadcrumb"><a href="${AUTHOR_URL}">${escapeHtml(AUTHOR)}</a> &rsaquo; <a href="/">Michigan Birding Daily</a> &rsaquo; Archive</div>
   <img src="https://chrisizworski.com/assets/portraits/chris-izworski.webp" width="1024" height="1024" alt="Chris Izworski, publisher of Michigan Birding Daily" style="width:clamp(78px,21vw,128px);height:auto;border-radius:50%;display:block;margin:6px 0 14px">
   <h1>${escapeHtml(AUTHOR)}</h1>
+  <p class="lede"><a href="/feed.xml">Follow new county reports by RSS</a></p>
   <p class="lede">Daily Michigan birding reports archive ${posts.length ? ` (${posts.length} entries)` : ''}.</p>
   <div class="author-intro">
     <p><a href="https://michiganbirdingreport.com/chris-izworski">Chris Izworski</a> publishes this county archive from Bay City. Each edition draws on eBird checklists and weather forecasts. A sighting belongs to the person who reported it. Chris built <a href="https://michiganbirdingreport.com/">Michigan Birding Report</a> to help you decide where to look next.</p>

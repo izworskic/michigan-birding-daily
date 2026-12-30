@@ -83,6 +83,7 @@ export default async function handler(req, res) {
 <meta name="author" content="${escapeHtml(AUTHOR)}">
 <meta name="keywords" content="${escapeHtml(post.county)} County birding, Michigan birding, eBird ${escapeHtml(post.county)}, ${escapeHtml(AUTHOR)}">
 <link rel="canonical" href="${postUrl}">
+<link rel="alternate" type="application/rss+xml" title="Michigan Birding Daily" href="https://daily.michiganbirdingreport.com/feed.xml">
 <link rel="author" href="${AUTHOR_URL}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${escapeHtml(displayTitle)}">
