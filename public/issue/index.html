@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chris Izworski | Great Lakes Gazette</title>
-<meta name="description" content="Great Lakes Gazette daily maritime brief.">
+<meta name="description" content="Read the daily Great Lakes maritime brief from Chris Izworski, publisher of the Great Lakes Gazette.">
 <link rel="canonical" id="canonical" href="https://gazette.chrisizworski.com">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Great Lakes Gazette">
@@ -98,7 +98,7 @@ async function loadIssue() {
     // Update head meta
     const title = `${brief.headline} — Great Lakes Gazette`;
     const firstPara = (brief.brief || '').split('\n\n')[0].replace(/\*([^*]+)\*/g, '$1').slice(0, 155);
-    document.title = title;
+    document.title = title.includes('Chris Izworski') ? title : title + ' | Chris Izworski';
     document.getElementById('og-title').setAttribute('content', title);
     document.getElementById('og-desc').setAttribute('content', firstPara);
     document.getElementById('tw-title').setAttribute('content', title);
